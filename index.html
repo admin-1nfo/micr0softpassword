@@ -33,12 +33,16 @@ Please remember:
 </ul>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const user = params.get("user");
+window.addEventListener("load", function () {
 
-if (user && typeof clarity !== "undefined") {
-    clarity("set", "employee", user);
-}
+    const params = new URLSearchParams(window.location.search);
+    const user = params.get("user");
+
+    if (user && window.clarity) {
+        window.clarity("identify", user);
+    }
+
+});
 </script>
 
 </body>
