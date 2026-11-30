@@ -32,5 +32,14 @@ Please remember:
 <li>Report suspicious emails to IT</li>
 </ul>
 
+<script>
+const params = new URLSearchParams(window.location.search);
+const user = params.get("user");
+
+if (user && typeof clarity !== "undefined") {
+    clarity("set", "employee", user);
+}
+</script>
+
 </body>
 </html>
