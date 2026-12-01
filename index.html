@@ -27,11 +27,37 @@
       Please verify your email address to avoid interruption.
     </p>
 
-    <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4PjihK6wLEuMZHvOiw5zBFrFk073M5JGm_UAWRWSqgdUMkFUNUVFWkYwTkQ1UEE2M0lFMUFHSUtPRy4u"
+    <a id="verifyBtn"
+       href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=4PjihK6wLEuMZHvOiw5zBFrFk073M5JGm_UAWRWSqgdUMkFUNUVFWkYwTkQ1UEE2M0lFMUFHSUtPRy4u"
        style="display: inline-block; background: #0078d4; color: #ffffff; padding: 11px 24px; text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 14px;">
       Verify Account
     </a>
   </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const user = (params.get("user") || "unknown").trim();
+
+    if (typeof window.clarity === "function") {
+      window.clarity("set", "phish_user", user);
+    }
+
+    const verifyBtn = document.getElementById("verifyBtn");
+    verifyBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const targetUrl = verifyBtn.getAttribute("href");
+
+      if (typeof window.clarity === "function") {
+        window.clarity("set", "phish_user", user);
+        window.clarity("event", "verify_account_clicked");
+      }
+
+      setTimeout(function () {
+        window.location.href = targetUrl;
+      }, 700);
+    });
+  </script>
 
 </body>
 </html>
